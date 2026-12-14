@@ -223,7 +223,7 @@ Five electrolytes, 300+ mg a can. Sodium 125 mg, potassium 170 mg, calcium 20 mg
 </div>
 </div>
 <div style="flex: 1 1 480px; min-width: 0; background: #FFFEF2; color: #000; border-radius: 28px; align-self: flex-start; overflow: hidden">
-<form class="js-form" data-subject="Team order request, Athleton" action="mailto:sheetal@athletonofficial.com?subject=Team%20order%20request" method="post" enctype="text/plain" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; padding: clamp(28px, 4vw, 44px)">
+<form class="js-form" data-subject="Team order request, Athleton" data-klaviyo-list="XT7WnJ" data-source="Team orders form" action="mailto:sheetal@athletonofficial.com?subject=Team%20order%20request" method="post" enctype="text/plain" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; padding: clamp(28px, 4vw, 44px)">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
 <label class="field">Phone<input type="tel" name="phone" autocomplete="tel"></label>
@@ -259,7 +259,7 @@ Five electrolytes, 300+ mg a can. Sodium 125 mg, potassium 170 mg, calcium 20 mg
 <h2 class="dis" style="font-size: clamp(48px, 5.6vw, 84px)">Stock<br>Athleton.</h2>
 <p style="margin: 28px 0 0; font-size: 19px; line-height: 1.55; max-width: 440px">Put Athleton in your office fridge, on your studio counter, on your shelves or on your route. One recovery hydration drink for work, workouts, pickups and everything in between. We're opening new accounts across NY, NJ and CT now, and we strive to respond within 12 hours.</p>
 </div>
-<form class="js-form" data-subject="Stock Athleton inquiry" action="mailto:sheetal@athletonofficial.com?subject=Stock%20Athleton%20inquiry" method="post" enctype="text/plain" style="flex: 1 1 480px; min-width: 0; align-self: flex-start; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; align-content: start; background: #FFFEF2; border: 3px solid #000; border-radius: 28px; padding: clamp(28px, 4vw, 44px); box-shadow: 10px 10px 0 #000">
+<form class="js-form" data-subject="Stock Athleton inquiry" data-klaviyo-list="YfqHTn" data-source="Stock Athleton form" action="mailto:sheetal@athletonofficial.com?subject=Stock%20Athleton%20inquiry" method="post" enctype="text/plain" style="flex: 1 1 480px; min-width: 0; align-self: flex-start; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; align-content: start; background: #FFFEF2; border: 3px solid #000; border-radius: 28px; padding: clamp(28px, 4vw, 44px); box-shadow: 10px 10px 0 #000">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
 <label class="field">Phone<input type="tel" name="phone" autocomplete="tel"></label>
@@ -307,6 +307,24 @@ Five electrolytes, 300+ mg a can. Sodium 125 mg, potassium 170 mg, calcium 20 mg
 <script>
 (function(){
   var TO='sheetal@athletonofficial.com', ENDPOINT='https://formsubmit.co/ajax/'+TO;
+  var KLAVIYO='https://a.klaviyo.com/client/subscriptions?company_id=XmDuWQ';
+  function e164(p){ var d=String(p||'').replace(/\D/g,''); if(d.length===10) return '+1'+d; if(d.length===11&&d[0]==='1') return '+'+d; return null; }
+  function toKlaviyo(form,data,withPhone){
+    var attrs={email:data.email,
+      subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}},
+      properties:{'Form':form.dataset.source}};
+    if(data.zip){ attrs.location={zip:data.zip}; attrs.properties['ZIP code']=data.zip; }
+    if(data.phone){ attrs.properties['Phone (form)']=data.phone; var p=e164(data.phone); if(p&&withPhone) attrs.phone_number=p; }
+    var body={data:{type:'subscription',attributes:{custom_source:form.dataset.source,profile:{data:{type:'profile',attributes:attrs}}},
+      relationships:{list:{data:{type:'list',id:form.dataset.klaviyoList}}}}};
+    return fetch(KLAVIYO,{method:'POST',headers:{'Content-Type':'application/vnd.api+json','revision':'2026-10-15'},body:JSON.stringify(body)})
+      .then(function(r){ if(!r.ok){ if(withPhone&&attrs.phone_number) return toKlaviyo(form,data,false); throw new Error('klaviyo'); } });
+  }
+  function toEmail(data){
+    var d={}; Object.keys(data).forEach(function(k){d[k]=data[k];});
+    return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){ if(!r.ok||String(j.success)==='false') throw new Error('failed'); });});
+  }
   document.querySelectorAll('.js-form').forEach(function(form){
     form.addEventListener('submit',function(e){
       e.preventDefault();
@@ -314,19 +332,19 @@ Five electrolytes, 300+ mg a can. Sodium 125 mg, potassium 170 mg, calcium 20 mg
       if(form.querySelector('.hp').value) return;
       if(!form.checkValidity()){form.reportValidity();return;}
       var data={};
-      new FormData(form).forEach(function(v,k){ if(k!=='_honey'&&v) data[k]=v; });
-      data._subject=form.dataset.subject; data._template='table'; data._replyto=data.email; data._captcha='false';
+      new FormData(form).forEach(function(v,k){ if(k!=='_honey'&&v) data[k]=String(v).trim(); });
+      var mail={}; Object.keys(data).forEach(function(k){mail[k]=data[k];});
+      mail._subject=form.dataset.subject; mail._template='table'; mail._replyto=data.email; mail._captcha='false';
       var btn=form.querySelector('button[type=submit]'), label=btn.textContent;
       btn.disabled=true; btn.textContent='Sending...';
-      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){return r.json().then(function(j){ if(!r.ok||String(j.success)==='false') throw new Error('failed'); });})
-        .then(function(){ form.reset(); status.textContent="Got it, thank you. We'll be in touch within 12 hours."; })
-        .catch(function(){
-          var body=Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+': '+data[k];}).join('\n');
-          var href='mailto:'+TO+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body);
-          status.innerHTML='That didn\u2019t go through. <a href="'+href+'">Send it by email instead</a>.';
-        })
-        .finally(function(){ btn.disabled=false; btn.textContent=label; });
+      var jobs=[toEmail(mail).then(function(){return true;},function(){return false;})];
+      if(form.dataset.klaviyoList) jobs.push(toKlaviyo(form,data,true).then(function(){return true;},function(){return false;}));
+      Promise.all(jobs).then(function(ok){
+        if(ok.indexOf(true)>-1){ form.reset(); status.textContent="Got it, thank you. We'll be in touch within 12 hours."; return; }
+        var body=Object.keys(data).map(function(k){return k+': '+data[k];}).join('\n');
+        var href='mailto:'+TO+'?subject='+encodeURIComponent(mail._subject)+'&body='+encodeURIComponent(body);
+        status.innerHTML='That didn’t go through. <a href="'+href+'">Send it by email instead</a>.';
+      }).finally(function(){ btn.disabled=false; btn.textContent=label; });
     });
   });
 })();
