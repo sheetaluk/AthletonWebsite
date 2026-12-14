@@ -43,6 +43,7 @@ html{scroll-behavior:smooth}
 .occ{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:900px){.occ{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 .rl-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:84px;height:84px;border-radius:50%;border:3px solid #000;background:#00FFFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .2s,opacity .2s}.rl-btn:hover{transform:translateY(-50%) scale(1.08)}.rl-btn:focus-visible{outline:3px solid #000;outline-offset:3px}.rl-prev{left:clamp(12px,2.5vw,36px)}.rl-next{right:clamp(12px,2.5vw,36px)}.rl-btn.off{opacity:0;pointer-events:none}@media (max-width:760px){.rl-btn{display:none}}
 .rail-wrap{max-width:1200px;margin:0 auto;padding:0 clamp(24px,5vw,64px);box-sizing:border-box}.rail-wrap .rail{padding-left:12px;padding-right:12px;scroll-padding-left:12px;scroll-padding-right:12px}.rail-wrap .rl-prev{left:clamp(4px,1.5vw,24px)}.rail-wrap .rl-next{right:clamp(4px,1.5vw,24px)}
+.eye-dark:before{background:#000}
 </style>
 </head>
 <body>
@@ -256,7 +257,7 @@ Five electrolytes, 300+ mg a can. Sodium 125 mg, potassium 170 mg, calcium 20 mg
 <section id="stock" style="background: #00FFFF">
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 88px); padding-top: clamp(100px, 11vw, 168px); padding-bottom: clamp(100px, 11vw, 168px)">
 <div style="flex: 1 1 360px; min-width: 0">
-<p class="eye" style="color: #000">Offices, studios, retailers and distributors</p>
+<p class="eye eye-dark" style="color: #000">Offices, studios, retailers and distributors</p>
 <h2 class="dis" style="font-size: clamp(48px, 5.6vw, 84px)">Stock<br>Athleton.</h2>
 <p style="margin: 28px 0 0; font-size: 19px; line-height: 1.55; max-width: 440px">Put Athleton in your office fridge, on your studio counter, on your shelves or on your route. One recovery hydration drink for work, workouts, pickups and everything in between. We're opening new accounts across NY, NJ and CT now, and we strive to respond within 12 hours.</p>
 </div>
