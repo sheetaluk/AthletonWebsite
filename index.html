@@ -17,297 +17,494 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Ms+Madi&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FFFEF2}
-a{color:inherit}a:hover{color:#000}
-.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(24px,5vw,64px);box-sizing:border-box}
-.st{background:repeating-linear-gradient(90deg,#000 0 var(--s,22px),#FFFEF2 var(--s,22px) calc(var(--s,22px)*2))}
-.dis{font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;margin:0}
-.dis .hl{background:linear-gradient(transparent 14%,#00FFFF 14%,#00FFFF 90%,transparent 90%)}
-.scr{font-family:'Ms Madi',cursive;font-weight:400;text-transform:none;letter-spacing:0}
-.hl{background:#00FFFF;color:#000;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:800;font-size:15px;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;font-family:inherit;cursor:pointer;border:2px solid #000;box-shadow:4px 4px 0 #000}
-.eye{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 20px}
-.eye:before{content:"";width:28px;height:3px;background:#00FFFF}
-.field{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
-.field input,.field select,.field textarea{font:inherit;font-size:16px;font-weight:400;text-transform:none;letter-spacing:0;padding:12px 0;border:0;border-bottom:2px solid #000;border-radius:0;background:transparent;color:#000}
-.field textarea{border:2px solid #000;border-radius:10px;padding:12px}
-.tk{display:flex;width:max-content;align-items:center;animation:tk 40s linear infinite}.tk.r{animation-direction:reverse}
+:root{--k:#000;--c:#FFFEF2;--y:#00FFFF;--g:#a9a89c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--c);color:var(--k);font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(24px,5vw,64px)}
+.d{font-stretch:68%;font-weight:900;text-transform:uppercase;line-height:1.08;letter-spacing:-.01em;margin:0}
+.cy{color:var(--y)}
+.scr{font-family:'Ms Madi',cursive;font-weight:400;text-transform:none;letter-spacing:0;line-height:1}
+.lab{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin:0 0 22px;display:flex;align-items:center;gap:12px}
+.lab:before{content:"";width:28px;height:2px;background:currentColor}
+.st{height:16px;background:repeating-linear-gradient(90deg,var(--k) 0 14px,var(--c) 14px 28px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;font:inherit;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1.5px solid currentColor;background:transparent;color:inherit;transition:background .2s,color .2s,border-color .2s}
+.btn.solid{background:var(--y);border-color:var(--y);color:var(--k)}
+.btn:hover{background:var(--y);border-color:var(--y);color:var(--k)}
+.btn.solid:hover{background:var(--c);border-color:var(--c)}
+.dark{background:var(--k);color:var(--c)}
+.dark .soft{color:#cfcdc0}
+.pad{padding-top:clamp(96px,11vw,168px);padding-bottom:clamp(96px,11vw,168px)}
+.out{color:transparent;-webkit-text-stroke:1.5px currentColor}
+.dark .out{-webkit-text-stroke-color:var(--c)}
+/* announcement + nav */
+.ann{background:var(--k);color:var(--c);text-align:center;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:11px 16px;border-bottom:1px solid #222}
+.ann span{color:var(--y);margin:0 10px}
+.nav{position:relative;z-index:5;background:var(--k)}
+.nav nav{padding-top:20px!important;padding-bottom:20px!important}
+.nav nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:26px;padding-bottom:26px}
+.nav img{height:26px;width:auto}
+.nav .links{display:flex;gap:36px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c)}
+.nav .links a{text-decoration:none}.nav .links a:hover{color:var(--y)}
+/* hero */
+.hero{position:relative;padding-top:clamp(120px,12vw,168px);padding-bottom:0;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,6vw,96px);align-items:end}
+.hero h1{font-size:clamp(56px,7.4vw,112px)}
+.hero .scr{font-size:clamp(44px,4.4vw,64px);color:var(--y);margin:18px 0 0}
+.hero .copy{max-width:520px;margin-top:34px}
+.hero .copy p{margin:0 0 14px;font-size:17px;line-height:1.7}
+.hero .copy p.b{font-weight:700;font-size:19px;line-height:1.45}
+.bul{display:grid;gap:10px;margin:22px 0 0}
+.bul>div{display:flex;gap:12px;align-items:baseline;font-size:16px;line-height:1.5}
+.bul>div>span:first-child{width:8px;height:8px;border-radius:50%;background:var(--y);flex:0 0 8px;transform:translateY(-1px)}
+.u{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:6px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:3/4;position:relative}
+.arch img{width:100%;height:100%;object-fit:cover}
+.archwrap .st{margin-top:0}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(64px,7vw,104px);border-top:1px solid #333}
+.proof>div{padding:28px 20px 32px 0;border-right:1px solid #333}
+.proof>div:last-child{border-right:0}
+.proof>div+div{padding-left:24px}
+.proof .n{font-stretch:68%;font-weight:900;font-size:clamp(48px,6vw,88px);line-height:.9;text-transform:uppercase}
+.proof .l{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-top:12px;color:#cfcdc0}
+/* tapes */
+.tapes{position:relative;padding:44px 0;overflow:hidden;background:var(--c)}
+.tape{overflow:hidden;white-space:nowrap}
+.tape.a{background:var(--y);color:var(--k);transform:rotate(-2deg);margin:0 -20px;padding:16px 0}
+.tape.b{background:var(--k);color:var(--c);transform:rotate(1.4deg);margin:-14px -20px 0;padding:14px 0}
+.tk{display:flex;width:max-content;align-items:center;gap:34px;animation:tk 44s linear infinite;font-size:clamp(15px,1.4vw,19px);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tk.r{animation-direction:reverse}
+.tk b{font-weight:900}
+.tape.b a{text-decoration:none}.tape.b .dot{color:var(--y)}
 @keyframes tk{to{transform:translateX(-50%)}}
-.rail{display:flex;gap:24px;overflow-x:auto;padding:44px clamp(20px,4vw,48px) 40px;scroll-snap-type:x mandatory;scrollbar-width:none}
-details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
-@media (max-width:760px){.hide-sm{display:none!important}}
+/* pillars */
+.pill{border-top:1px solid var(--k)}
+.pill>div{display:grid;grid-template-columns:minmax(160px,.7fr) 1fr 1.3fr;gap:clamp(20px,4vw,64px);align-items:center;padding:34px 0;border-bottom:1px solid var(--k)}
+.pill .num{font-stretch:68%;font-weight:900;font-size:clamp(80px,10vw,150px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--k)}
+.pill h3{font-size:clamp(30px,3.2vw,46px)}
+.pill p{margin:0;font-size:17px;line-height:1.7}
+/* drink */
+.drink{background:radial-gradient(ellipse 60% 70% at 28% 45%,#2a2a27 0%,#000 70%);color:var(--c)}
+.drink .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(48px,7vw,112px);align-items:center}
+.can{position:relative;max-width:460px}
+.can .frame{background:#EC1968;overflow:hidden}
+.can .frame>div:nth-child(2){padding:22px}
+.can img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%;transition:transform .6s}
+.can:hover img{transform:scale(1.04) rotate(-2deg)}
+.can .tag{position:absolute;top:56px;right:-18px;background:var(--c);color:var(--k);border-radius:999px;padding:9px 20px;font-weight:800;font-size:14px;transform:rotate(6deg)}
+.drink h2{font-size:clamp(72px,9vw,136px)}
+.rows{margin:40px 0 36px;border-top:1px solid #333}
+.rows>div{display:grid;grid-template-columns:minmax(140px,.6fr) 1fr;align-items:baseline;gap:24px;padding:18px 0;border-bottom:1px solid #333}
+.rows .n{font-stretch:68%;font-weight:900;font-size:clamp(40px,4.4vw,64px);line-height:.9;text-transform:uppercase;color:var(--y)}
+.rows .l{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#cfcdc0}
+.facts{font-size:15px;line-height:1.75;color:#cfcdc0}
+.facts .k{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--c);margin:18px 0 6px}
+.facts .k:first-child{margin-top:0}
+.note{display:block;width:100%;font-size:13px;letter-spacing:.06em;margin-top:6px;color:#cfcdc0}
+/* community */
+.comm{background:var(--y)}
+.comm h3{font-size:clamp(56px,7vw,104px)}
+.rail-wrap{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(24px,5vw,64px)}
+.rail{display:flex;gap:28px;overflow-x:auto;padding:48px 14px 40px;scroll-snap-type:x mandatory;scroll-padding:0 14px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 clamp(240px,24vw,320px);margin:0;scroll-snap-align:start;background:var(--c);padding:12px 12px 18px;box-shadow:0 18px 40px rgba(0,0,0,.18);transition:transform .3s}
+.rail figure:nth-child(odd){transform:rotate(-2.2deg)}.rail figure:nth-child(even){transform:rotate(1.8deg) translateY(14px)}
+.rail figure:hover{transform:rotate(0) translateY(-6px)}
+.rail img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.rail figcaption{margin-top:14px;font-stretch:68%;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1}
+.rail figcaption span{display:block;font-stretch:100%;font-weight:500;font-size:13px;text-transform:none;letter-spacing:.02em;margin-top:6px;color:#3a3a35}
+.rl-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:76px;height:76px;border-radius:50%;border:0;background:var(--k);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .2s,opacity .2s}
+.rl-btn:hover{transform:translateY(-50%) scale(1.08)}.rl-btn:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.rl-prev{left:clamp(4px,1.5vw,24px)}.rl-next{right:clamp(4px,1.5vw,24px)}.rl-btn.off{opacity:0;pointer-events:none}
+/* why */
+.why h2{font-size:clamp(64px,9vw,140px);max-width:1000px}
+.why .lead{max-width:640px;margin-top:40px;font-size:18px;line-height:1.75}
+.scale{margin-top:96px}
+.scale .t{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--g);margin:0 0 110px}
+.bar{position:relative;height:2px;background:#3a3a35}
+.bar .spot{position:absolute;left:47.5%;width:5%;top:-4px;height:10px;background:var(--y)}
+.bar .pin{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.bar .pin span:first-child{font-stretch:68%;font-weight:900;font-size:22px;text-transform:uppercase;color:var(--y);white-space:nowrap}
+.bar .pin span:nth-child(2){width:1px;height:34px;background:var(--y);margin-top:10px}
+.ticks{position:relative;height:40px;margin-top:14px;font-size:13px;color:var(--g)}
+.ticks>div{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap}
+.ticks>div span:first-child{width:1px;height:8px;background:#555}
+.zones{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g);margin-top:18px}
+.zones span:nth-child(2){color:var(--c)}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:48px 80px;margin-top:120px;padding-top:56px;border-top:1px solid #333}
+.quotes .scr{font-size:clamp(44px,4.6vw,68px);color:var(--y);margin:0}
+.quotes p+p{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g);margin:16px 0 0}
+/* play */
+.play h2{font-size:clamp(56px,7vw,104px)}
+.play h2 span{color:transparent;-webkit-text-stroke:1.5px var(--k)}
+.occ{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin-top:64px}
+.occ>div{border-top:1px solid var(--k);padding-top:20px}
+.occ h3{font-size:34px;margin-bottom:12px}
+.occ p{margin:0;font-size:15px;line-height:1.65}
+/* teams + stock forms */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,112px);align-items:start}
+.two>*{min-width:0}.two h2{font-size:clamp(56px,7vw,108px)}
+.stock .two h2{font-size:clamp(52px,6vw,92px)}
+.two .body{margin:28px 0 0;font-size:17px;line-height:1.7;max-width:480px}
+.chk{display:grid;gap:12px;margin-top:28px}
+.chk>div{display:flex;gap:14px;align-items:center;font-size:16px;font-weight:600}
+.chk>div span{width:22px;height:2px;background:var(--y);flex:0 0 22px}
+form.js-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:clamp(28px,4vw,48px);background:var(--c);color:var(--k);border:1px solid var(--k)}
+.dark form.js-form{border-color:var(--c)}
+form.js-form label{display:flex;flex-direction:column;gap:10px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+form.js-form input{font:inherit;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;padding:12px 0;border:0;border-bottom:1.5px solid var(--k);border-radius:0;background:transparent;color:var(--k)}
+form.js-form input:focus{outline:none;border-bottom-color:var(--y);box-shadow:0 2px 0 var(--y)}
+form.js-form button{grid-column:1/-1;width:100%}
+form.js-form .fine{grid-column:1/-1;margin:0;font-size:13px;line-height:1.5;opacity:.75}
 .form-status{grid-column:1/-1;margin:0;font-size:15px;font-weight:700;min-height:1em}
 .hp{position:absolute;left:-5000px}
+/* story */
+.story{position:relative;min-height:min(92vh,880px);display:flex;align-items:flex-end;color:var(--c);overflow:hidden}
+.story .bg{position:absolute;inset:0}
+.story .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.story .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.25) 100%)}
+.story .w{position:relative;width:100%}
+.story .txt{max-width:620px}
+.story h2{font-size:clamp(64px,8vw,120px)}
+.story p.t{font-size:17px;line-height:1.75;margin:0 0 16px;color:#e4e2d6}
+.story .sig{font-size:clamp(56px,5vw,76px);color:var(--y);margin:28px 0 6px}
+.story .role{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+/* stock */
+.stock{background:var(--y)}
+.stock form.js-form{border-color:var(--k)}
+/* faq */
+.faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(40px,6vw,96px)}
+.faq h2{font-size:clamp(80px,10vw,150px)}
+.faq details{border-bottom:1px solid var(--k);padding:26px 0}
+.faq .list{border-top:1px solid var(--k)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:19px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{font-size:24px;font-weight:400;transition:transform .2s}
+.faq details[open] summary span{transform:rotate(45deg)}
+.faq details p{margin:16px 0 0;font-size:16px;line-height:1.75;max-width:680px}
+/* footer */
+footer{background:var(--k);color:var(--c)}
+footer .w{padding-top:96px;padding-bottom:48px}
+footer .wm{width:100%;height:auto}
+footer .scr{font-size:clamp(48px,6vw,88px);color:var(--y);text-align:right;margin:14px 0 0}
+footer .cols{display:flex;flex-wrap:wrap;gap:48px;margin-top:72px;padding-top:32px;border-top:1px solid #333;font-size:15px;line-height:2}
+footer .cols a{text-decoration:none}footer .cols a:hover{color:var(--y)}
+footer .cols .k{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--g);margin-bottom:8px}
+footer .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g)}
+footer .legal a{text-decoration:none}
+@media (max-width:900px){
+.hero .grid,.drink .grid,.two,.faq{grid-template-columns:1fr}
+.hero .archwrap{max-width:420px}
+.occ{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pill>div{grid-template-columns:auto 1fr}.pill p{grid-column:1/-1}
+}
+@media (max-width:760px){
+.nav .links{display:none}
+.proof{grid-template-columns:1fr 1fr}.proof>div:nth-child(2){border-right:0}.proof>div:nth-child(n+3){border-top:1px solid #333}.proof>div:nth-child(3){padding-left:0}
+.rl-btn{display:none}
+.quotes{grid-template-columns:1fr}
+form.js-form{grid-template-columns:1fr}
+.ticks{font-size:10px}
+.can .tag{right:-6px}
+.hero h1{font-size:11.5vw}.why h2,.two h2,.story h2,.drink h2{font-size:13vw}.faq h2{font-size:18vw}
+}
 @media (prefers-reduced-motion:reduce){.tk{animation:none}}
-html{scroll-behavior:smooth}
-.occ{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:900px){.occ{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
-.rl-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:84px;height:84px;border-radius:50%;border:3px solid #000;background:#00FFFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .2s,opacity .2s}.rl-btn:hover{transform:translateY(-50%) scale(1.08)}.rl-btn:focus-visible{outline:3px solid #000;outline-offset:3px}.rl-prev{left:clamp(12px,2.5vw,36px)}.rl-next{right:clamp(12px,2.5vw,36px)}.rl-btn.off{opacity:0;pointer-events:none}@media (max-width:760px){.rl-btn{display:none}}
-.rail-wrap{max-width:1200px;margin:0 auto;padding:0 clamp(24px,5vw,64px);box-sizing:border-box}.rail-wrap .rail{padding-left:12px;padding-right:12px;scroll-padding-left:12px;scroll-padding-right:12px}.rail-wrap .rl-prev{left:clamp(4px,1.5vw,24px)}.rail-wrap .rl-next{right:clamp(4px,1.5vw,24px)}
-.eye-dark:before{background:#000}
-.f3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:640px){.f3{grid-template-columns:1fr}}
+/* hero option A */
+.fb{position:relative;height:min(92vh,880px);min-height:640px;color:var(--c);overflow:hidden;background:var(--k);text-align:center}
+.fb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.3) 50%,rgba(0,0,0,.9) 100%)}
+.fb .in{position:absolute;left:0;right:0;bottom:0;z-index:2}
+.fb-in{padding-bottom:64px;display:flex;flex-direction:column;align-items:center}
+.fb .lab{justify-content:center}
+.fb h1{font-size:clamp(56px,7vw,108px);max-width:1050px}
+.fb .scr{font-size:clamp(44px,4.2vw,64px);color:var(--y);margin:14px 0 0}
+.fb .ctas{justify-content:center;margin-top:30px}
+.stripband .proof{margin-top:0;border-top:0}
+.stripband .proof>div{padding-top:30px;padding-bottom:34px}
+.life{padding-top:clamp(88px,10vw,144px);padding-bottom:clamp(64px,7vw,104px)}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,112px);align-items:start}
+.lead-b{font-stretch:68%;font-weight:900;text-transform:uppercase;line-height:1.12;font-size:clamp(40px,4.6vw,68px);margin:0}
+.lead-t{font-size:18px;line-height:1.75;margin:0 0 18px}
+.lead-b2{font-size:20px;font-weight:700;line-height:1.5;margin:0}
+@media (max-width:900px){.life-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.fb{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-top:56vh}.fb h1{font-size:11.5vw}.fb .in{position:relative}.fb-in{padding-bottom:44px}.fb-img{object-position:50% 30%}}
 </style>
 </head>
 <body>
-<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; background: #FFFEF2; color: #000; width: 100%; overflow: hidden">
-
-<div style="background: #000; color: #FFFEF2; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 11px 16px">Qualifying team orders get a free case <span style="color: #00FFFF; margin: 0 10px">●</span> Delivering across NY, NJ and CT</div>
-
-<div style="padding: 14px clamp(12px, 2vw, 24px) 0">
-<nav style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: #000; border-radius: 999px; padding: 10px 10px 10px 28px">
-<a href="#top" aria-label="Athleton home"><img src="img/athleton-wordmark.png" alt="Athleton" style="height: 28px; display: block"></a>
-<div class="hide-sm" style="display: flex; gap: 32px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #FFFEF2">
-<a href="#drink" style="text-decoration: none; color: #FFFEF2">The drink</a>
-<a href="#why" style="text-decoration: none; color: #FFFEF2">Why it works</a>
-<a href="#community" style="text-decoration: none; color: #FFFEF2">Community</a>
-<a href="#story" style="text-decoration: none; color: #FFFEF2">Our story</a>
+<div>
+<div class="ann">Qualifying team orders get a free case <span>●</span> Free weekly delivery across the NY metro area</div>
+<div class="nav">
+<nav class="w">
+<a href="#top" aria-label="Athleton home"><img src="img/athleton-wordmark.png" alt="Athleton"></a>
+<div class="links">
+<a href="#drink">The drink</a>
+<a href="#why">Why it works</a>
+<a href="#community">Community</a>
+<a href="#story">Our story</a>
 </div>
-
 </nav>
 </div>
 
-<section id="top" style="display: flex; flex-wrap: wrap; margin-top: 14px">
-<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 64px)">
-<p class="eye">Est. 2026. Woman owned.</p>
-<h1 class="dis" style="font-size: clamp(56px, 7.2vw, 112px)">Recovery hydration for <span class="hl">everyday</span> active lives.</h1>
-<p class="scr" style="font-size: clamp(40px, 4.4vw, 64px); margin: 18px 0 0; line-height: 1">For the love of play.</p>
-<div style="margin-top: 24px; max-width: 540px">
-<p style="margin: 0; font-size: 22px; font-weight: 800; line-height: 1.3">Life doesn't happen in neat little blocks.</p>
-<p style="margin: 10px 0 0; font-size: 18px; line-height: 1.55; color: #3a3a35">Sometimes it's meeting after meeting, or heads-down focus you don't want to break. Then school pickup, followed by a workout, and maybe drinks or dinner with friends or coworkers. Hydration is the first thing to slip, and without recovery it's hard to show up for all of it, day after day.</p>
-<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.45; font-weight: 700">Athleton is recovery hydration for people who work, play, parent, travel and enjoy everything life has to offer.</p>
-<div style="display: grid; gap: 10px; margin-top: 18px; font-size: 16px; line-height: 1.4; color: #3a3a35">
-<div style="display: flex; gap: 12px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #00FFFF; border: 2px solid #000; flex: none; margin-top: 6px"></span><span>Powered by <span style="text-decoration: underline; text-decoration-color: #00FFFF; text-decoration-thickness: 4px; text-underline-offset: 5px; color: #000; font-weight: 700">organic coconut water</span> and <span style="text-decoration: underline; text-decoration-color: #00FFFF; text-decoration-thickness: 4px; text-underline-offset: 5px; color: #000; font-weight: 700">prickly pear extract</span></span></div>
-<div style="display: flex; gap: 12px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #00FFFF; border: 2px solid #000; flex: none; margin-top: 6px"></span><span>Hypotonic, so it's easy for your body to absorb</span></div>
+<section id="top" class="fb">
+<img src="img/court-cans.jpg" alt="Two cans of Athleton Berry Peachy on a gym floor" class="fb-img">
+<div class="fb-shade"></div>
+<div class="in">
+<div class="w fb-in">
+<p class="lab cy">Est. 2026. Woman owned.</p>
+<h1 class="d">Recovery hydration for <span class="cy">everyday</span> active lives.</h1>
+<p class="scr">For the love of play.</p>
+<div class="ctas">
+<a href="#teams" class="btn solid">Team orders</a>
+<a href="#stock" class="btn">Stock Athleton</a>
 </div>
 </div>
-<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px">
-<a href="#teams" class="btn" style="background: #00FFFF; color: #000">Team orders</a>
-<a href="#stock" class="btn" style="background: #FFFEF2; color: #000">Stock Athleton</a>
 </div>
-<div style="display: flex; flex-wrap: nowrap; margin-top: 60px; border-top: 2px solid #000; max-width: 520px">
-<div style="flex: 1 1 0; min-width: 0; padding: 16px clamp(8px, 2.5vw, 22px) 0 0"><div class="dis" style="font-size: clamp(26px, 7vw, 40px); white-space: nowrap">Still</div><div style="font-size: clamp(11px, 3vw, 13px); font-weight: 600; margin-top: 4px; line-height: 1.25">no fizz</div></div>
-<div style="flex: 1 1 0; min-width: 0; padding: 16px clamp(8px, 2.5vw, 22px) 0; border-left: 1px solid #000"><div class="dis" style="font-size: clamp(26px, 7vw, 40px); white-space: nowrap">0 g</div><div style="font-size: clamp(11px, 3vw, 13px); font-weight: 600; margin-top: 4px; line-height: 1.25">added sugar</div></div>
-<div style="flex: 1 1 0; min-width: 0; padding: 16px clamp(8px, 2.5vw, 22px) 0; border-left: 1px solid #000"><div class="dis" style="font-size: clamp(26px, 7vw, 40px); white-space: nowrap">25</div><div style="font-size: clamp(11px, 3vw, 13px); font-weight: 600; margin-top: 4px; line-height: 1.25">calories</div></div>
-<div style="flex: 1 1 0; min-width: 0; padding: 16px 0 0 clamp(8px, 2.5vw, 22px); border-left: 1px solid #000"><div class="dis" style="font-size: clamp(26px, 7vw, 40px); white-space: nowrap">300+</div><div style="font-size: clamp(11px, 3vw, 13px); font-weight: 600; margin-top: 4px; line-height: 1.25">mg electrolytes</div></div>
+</section>
+<div class="dark stripband">
+<div class="w">
+<div class="proof">
+<div><div class="n out">Still</div><div class="l">no fizz</div></div>
+<div><div class="n out">0 g</div><div class="l">added sugar</div></div>
+<div><div class="n out">25</div><div class="l">calories</div></div>
+<div><div class="n out">300+</div><div class="l">mg electrolytes</div></div>
 </div>
 </div>
-<div style="flex: 1 1 480px; min-width: 0; position: relative; min-height: 620px; background: #000">
-<img src="img/hero.jpg" alt="A hand holding a can of Athleton Berry Peachy against blue sky and golden autumn trees" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div class="st" style="position: absolute; top: 0; left: 0; right: 0; height: 56px; --s: 28px"></div>
-<div class="st" style="position: absolute; bottom: 0; left: 0; right: 0; height: 56px; --s: 28px"></div>
+</div>
+<div class="st" aria-hidden="true"></div>
+<section class="life">
+<div class="w life-grid">
+<p class="lead-b">Life doesn't happen in neat little blocks.</p>
+<div>
+<p class="lead-t">Sometimes it's meeting after meeting, or heads-down focus you don't want to break. Then school pickup, followed by a workout, and maybe drinks or dinner with friends or coworkers. Hydration is the first thing to slip, and without recovery it's hard to show up for all of it, day after day.</p>
+<p class="lead-b2">Athleton is recovery hydration for people who work, play, parent, travel and enjoy everything life has to offer.</p>
+<div class="bul">
+<div><span></span><span>Powered by <span class="u">organic coconut water</span> and <span class="u">prickly pear extract</span></span></div>
+<div><span></span><span>Hypotonic, so it's easy for your body to absorb</span></div>
+</div>
+</div>
 </div>
 </section>
 
-<div style="position: relative; padding: clamp(80px, 8vw, 124px) 0; background: #FFFEF2">
-<div style="width: 112vw; margin-left: -6vw; transform: rotate(-3deg); background: #00FFFF; border-block: 2px solid #000; overflow: hidden; position: relative; z-index: 2; box-shadow: 0 10px 30px rgba(0,0,0,.14)">
-<div class="tk" style="gap: 30px; padding: 14px 0; font-size: clamp(20px, 2.2vw, 30px); font-weight: 600; text-transform: uppercase; white-space: nowrap">
-<span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> added sugar</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> artificial sweeteners</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> artificial colors</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> caffeine</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> glycerin</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> fizz</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> adaptogens</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> nootropics</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> mood boosters</span><span>●</span>
-<span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> added sugar</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> artificial sweeteners</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> artificial colors</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> caffeine</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> glycerin</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> fizz</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> adaptogens</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> nootropics</span><span>●</span><span><b style="background: #000; color: #00FFFF; padding: 2px 10px; border-radius: 6px; font-weight: 900">NO</b> mood boosters</span><span>●</span>
-</div>
-</div>
-<div style="width: 112vw; margin-left: -6vw; margin-top: 4px; transform: rotate(2.5deg); background: #000; overflow: hidden; position: relative; z-index: 1">
-<div class="tk r" style="gap: 34px; padding: 14px 0; font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; white-space: nowrap; color: #00FFFF">
-<a href="https://www.instagram.com/athletonofficial/" style="color: #00FFFF; text-decoration: none">@AthletonOfficial</a><span style="color: #FFFEF2">●</span><a href="https://www.instagram.com/sheetaltheinvincible/" style="color: #00FFFF; text-decoration: none">@SheetalTheInvincible</a><span style="color: #FFFEF2">●</span><a href="https://www.instagram.com/athletonofficial/" style="color: #00FFFF; text-decoration: none">@AthletonOfficial</a><span style="color: #FFFEF2">●</span><a href="https://www.instagram.com/sheetaltheinvincible/" style="color: #00FFFF; text-decoration: none">@SheetalTheInvincible</a><span style="color: #FFFEF2">●</span><a href="https://www.instagram.com/athletonofficial/" style="color: #00FFFF; text-decoration: none">@AthletonOfficial</a><span style="color: #FFFEF2">●</span><a href="https://www.instagram.com/sheetaltheinvincible/" style="color: #00FFFF; text-decoration: none">@SheetalTheInvincible</a><span style="color: #FFFEF2">●</span><a href="https://www.instagram.com/athletonofficial/" style="color: #00FFFF; text-decoration: none">@AthletonOfficial</a><span style="color: #FFFEF2">●</span><a href="https://www.instagram.com/sheetaltheinvincible/" style="color: #00FFFF; text-decoration: none">@SheetalTheInvincible</a><span style="color: #FFFEF2">●</span>
-</div>
-</div>
+<div class="tapes" aria-hidden="false">
+<div class="tape a"><div class="tk">
+<span><b>NO</b> added sugar</span><span>●</span><span><b>NO</b> artificial sweeteners</span><span>●</span><span><b>NO</b> artificial colors</span><span>●</span><span><b>NO</b> caffeine</span><span>●</span><span><b>NO</b> glycerin</span><span>●</span><span><b>NO</b> fizz</span><span>●</span><span><b>NO</b> adaptogens</span><span>●</span><span><b>NO</b> nootropics</span><span>●</span><span><b>NO</b> mood boosters</span><span>●</span>
+<span><b>NO</b> added sugar</span><span>●</span><span><b>NO</b> artificial sweeteners</span><span>●</span><span><b>NO</b> artificial colors</span><span>●</span><span><b>NO</b> caffeine</span><span>●</span><span><b>NO</b> glycerin</span><span>●</span><span><b>NO</b> fizz</span><span>●</span><span><b>NO</b> adaptogens</span><span>●</span><span><b>NO</b> nootropics</span><span>●</span><span><b>NO</b> mood boosters</span><span>●</span>
+</div></div>
+<div class="tape b"><div class="tk r">
+<a href="https://www.instagram.com/athletonofficial/">@AthletonOfficial</a><span class="dot">●</span><a href="https://www.instagram.com/sheetaltheinvincible/">@SheetalTheInvincible</a><span class="dot">●</span><a href="https://www.instagram.com/athletonofficial/">@AthletonOfficial</a><span class="dot">●</span><a href="https://www.instagram.com/sheetaltheinvincible/">@SheetalTheInvincible</a><span class="dot">●</span><a href="https://www.instagram.com/athletonofficial/">@AthletonOfficial</a><span class="dot">●</span><a href="https://www.instagram.com/sheetaltheinvincible/">@SheetalTheInvincible</a><span class="dot">●</span><a href="https://www.instagram.com/athletonofficial/">@AthletonOfficial</a><span class="dot">●</span><a href="https://www.instagram.com/sheetaltheinvincible/">@SheetalTheInvincible</a><span class="dot">●</span>
+</div></div>
 </div>
 
-<section class="wrap" style="padding-top: clamp(56px, 7vw, 100px); padding-bottom: clamp(80px, 8vw, 124px)">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 0">
-<div style="background: #000; color: #FFFEF2; border-radius: 24px; overflow: hidden"><div style="padding: 30px"><div class="dis" style="font-size: 22px; color: #00FFFF">01</div><h3 class="dis" style="font-size: 44px; margin: 14px 0 12px">Hydration first</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #d9d8cc">Organic coconut water for natural electrolytes. Easy to absorb and easy to chug.</p></div></div>
-<div style="background: #00FFFF; color: #000; border-radius: 24px; overflow: hidden; border: 3px solid #000"><div style="padding: 30px"><div class="dis" style="font-size: 22px">02</div><h3 class="dis" style="font-size: 44px; margin: 14px 0 12px">Recovery-led</h3><p style="margin: 0; font-size: 17px; line-height: 1.55">Prickly pear has been part of traditional remedies since the Aztecs. Today prickly pear is known for its recovery properties.</p></div></div>
-<div style="background: #000; color: #FFFEF2; border-radius: 24px; overflow: hidden"><div style="padding: 30px"><div class="dis" style="font-size: 22px; color: #00FFFF">03</div><h3 class="dis" style="font-size: 44px; margin: 14px 0 12px">Just enough</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #d9d8cc">125 mg sodium. Enough to help your body absorb what you drink, not enough to add to your salt load.</p></div></div>
+<section class="pad" style="padding-top: clamp(64px, 7vw, 104px)">
+<div class="w">
+<div class="pill">
+<div><div class="num">01</div><h3 class="d">Hydration first</h3><p>Organic coconut water for natural electrolytes. Easy to absorb and easy to chug.</p></div>
+<div><div class="num">02</div><h3 class="d">Recovery-led</h3><p>Prickly pear has been part of traditional remedies since the Aztecs. Today prickly pear is known for its recovery properties.</p></div>
+<div><div class="num">03</div><h3 class="d">Just enough</h3><p>125 mg sodium. Enough to help your body absorb what you drink, not enough to add to your salt load.</p></div>
+</div>
 </div>
 </section>
 
-<section id="drink" class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(48px, 7vw, 104px); align-items: center; padding-top: clamp(68px, 8vw, 124px); padding-bottom: clamp(88px, 10vw, 144px)">
-<div style="flex: 1 1 340px; min-width: 0; max-width: 460px; position: relative">
-<div style="background: #EC1968; border: 3px solid #000; border-radius: 28px; overflow: hidden; box-shadow: 14px 14px 0 #000">
-<div class="st" style="height: 34px; --s: 17px"></div>
-<div style="padding: 24px"><img src="img/court-can.jpg" alt="A can of Athleton Berry Peachy standing on a basketball court" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 55%; border-radius: 16px; border: 3px solid #000; display: block"></div>
-<div class="st" style="height: 34px; --s: 17px"></div>
+<section id="drink" class="drink pad">
+<div class="w grid">
+<div class="can">
+<div class="frame">
+<div class="st"></div>
+<div><img src="img/court-can.jpg" alt="A can of Athleton Berry Peachy standing on a basketball court"></div>
+<div class="st"></div>
 </div>
-<span style="position: absolute; top: 60px; right: -18px; background: #FFFEF2; border: 3px solid #000; border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 15px; transform: rotate(5deg)">Berry Peachy</span>
+<span class="tag">Berry Peachy</span>
 </div>
-<div style="flex: 1 1 480px; min-width: 0">
-<p class="eye">Athleton Recovery Hydration</p>
-<h2 class="dis" style="font-size: clamp(64px, 9vw, 132px)">Berry<br><span class="hl">Peachy</span></h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 36px 0 32px">
-<div style="background: #00FFFF; border: 3px solid #000; border-radius: 18px; padding: 18px 14px"><div class="dis" style="font-size: 44px">25</div><div style="font-size: 13px; font-weight: 700; margin-top: 6px">calories</div></div>
-<div style="background: #FFFEF2; border: 3px solid #000; border-radius: 18px; padding: 18px 14px"><div class="dis" style="font-size: 44px">0 g</div><div style="font-size: 13px; font-weight: 700; margin-top: 6px">added sugar</div></div>
-<div style="background: #00FFFF; border: 3px solid #000; border-radius: 18px; padding: 18px 14px"><div class="dis" style="font-size: 44px">300+</div><div style="font-size: 13px; font-weight: 700; margin-top: 6px">mg electrolytes</div></div>
-<div style="background: #FFFEF2; border: 3px solid #000; border-radius: 18px; padding: 18px 14px"><div class="dis" style="font-size: 44px">Still</div><div style="font-size: 13px; font-weight: 700; margin-top: 6px">no fizz, so you can chug it</div></div>
+<div>
+<p class="lab cy">Athleton Recovery Hydration</p>
+<h2 class="d">Berry<br><span class="cy">Peachy</span></h2>
+<div class="rows">
+<div><div class="n">25</div><div class="l">calories</div></div>
+<div><div class="n">0 g</div><div class="l">added sugar</div></div>
+<div><div class="n">300+</div><div class="l">mg electrolytes</div></div>
+<div><div class="n">Still</div><div class="l">no fizz, so you can chug it</div></div>
 </div>
-<div style="border-top: 2px dashed #000; padding-top: 20px; font-size: 15px; line-height: 1.6; color: #3a3a35">
-<div style="font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #000; margin-bottom: 6px">Ingredients</div>
+<div class="facts">
+<div class="k">Ingredients</div>
 Filtered water, organic coconut water, natural flavors, non-GMO prickly pear extract, citric acid, sodium citrate, V50 monk fruit extract, sea salt.
-<div style="font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #000; margin: 14px 0 6px">Per 12 oz can</div>
+<div class="k">Per 12 oz can</div>
 Five electrolytes, 300+ mg a can. Sodium 125 mg, potassium 170 mg, calcium 20 mg and magnesium 10 mg, plus chloride. Total sugars 2 g, 0 g added.
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 32px">
-<a href="#teams" class="btn" style="background: #00FFFF; color: #000">Team orders</a>
-<a href="#stock" class="btn" style="background: #000; color: #FFFEF2; box-shadow: 4px 4px 0 #00FFFF">Stock Athleton</a>
-<span style="font-size: 14px; font-weight: 700">Online store opening soon.</span>
+<div class="ctas">
+<a href="#teams" class="btn solid">Team orders</a>
+<a href="#stock" class="btn">Stock Athleton</a>
+<span class="note">Online store opening soon.</span>
+</div>
 </div>
 </div>
 </section>
 
-<section id="community" style="padding-top: 0; padding-bottom: clamp(124px, 14vw, 200px)">
-<div class="wrap" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 0"><h3 class="dis" style="font-size: clamp(44px, 5vw, 72px)">In the <span class="hl">wild.</span></h3></div>
-<div class="rail-wrap" style="position: relative">
+<section id="community" class="comm pad">
+<div class="w"><h3 class="d">In the <span style="color: transparent; -webkit-text-stroke: 1.5px #000">wild.</span></h3></div>
+<div class="rail-wrap">
 <div class="rail" onscroll="var p=this.parentElement,m=this.scrollWidth-this.clientWidth-60;p.querySelector('.rl-prev').classList.toggle('off',this.scrollLeft<60);p.querySelector('.rl-next').classList.toggle('off',this.scrollLeft>m)">
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #000; transform: rotate(-1.4deg)"><img src="img/run-club.jpg" alt="Sheetal and a run club raising cans of Athleton after a riverside run" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Cans up.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Saturday run club</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #00FFFF; transform: rotate(1.2deg) translateY(10px)"><img src="img/court-sip.jpg" alt="A player in a black tank drinking a can of Athleton on a basketball court" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Halftime.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Courtside sip</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #000; transform: rotate(-1.4deg)"><img src="img/table.jpg" alt="Athleton cans on a table, one held by someone in an Athleton sweatshirt" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Pass one over.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">One for you, one for them</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #00FFFF; transform: rotate(1.2deg) translateY(10px)"><img src="img/runner.jpg" alt="A runner holding Athleton by the river with a bridge behind him" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Long run, done.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Riverside miles</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #000; transform: rotate(-1.4deg)"><img src="img/court-cans.jpg" alt="Two cans of Athleton Berry Peachy on a gym floor" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Double up.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Game day stock</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #00FFFF; transform: rotate(1.2deg) translateY(10px)"><img src="img/office-fridge.jpg" alt="Athleton cans stocked in an office fridge" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Office fridge MVP.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Stocked at work</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #000; transform: rotate(-1.4deg)"><img src="img/sip.jpg" alt="A runner drinking a can of Athleton" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Down in one.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Chuggable, no slosh</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #00FFFF; transform: rotate(1.2deg) translateY(10px)"><img src="img/cheers.jpg" alt="Two players clinking cans after a game" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Good game.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Post-game cheers</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #000; transform: rotate(-1.4deg)"><img src="img/ice-bucket.jpg" alt="An ice bucket full of Athleton cans" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">On ice.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Party ready</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #00FFFF; transform: rotate(1.2deg) translateY(10px)"><img src="img/friends.jpg" alt="Friends sharing Athleton at a post-run social" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Thirsty?<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Post-run social</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #000; transform: rotate(-1.4deg)"><img src="img/bench-sip.jpg" alt="A man in a white T-shirt drinking Athleton on the gym bleachers" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Back to back.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Between games</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #00FFFF; transform: rotate(1.2deg) translateY(10px)"><img src="img/smile.jpg" alt="A runner smiling with a can of Athleton" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Post-run glow.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Run club recovery</span></figcaption></figure>
-<figure style="flex: 0 0 clamp(250px, 26vw, 330px); margin: 0; scroll-snap-align: start; position: relative; border: 3px solid #000; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 8px 8px 0 #000; transform: rotate(-1.4deg)"><img src="img/can-hold.jpg" alt="Close-up of Athleton Berry Peachy held in two hands" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><figcaption class="dis" style="position: absolute; left: 16px; right: 16px; bottom: 16px; color: #00FFFF; font-size: 34px; text-shadow: 0 2px 16px rgba(0,0,0,.6)">Grab one.<span style="display: block; font-family: 'Archivo', sans-serif; font-stretch: 100%; font-size: 13px; color: #FFFEF2; text-transform: none; font-weight: 700; margin-top: 6px">Still, smooth, chuggable</span></figcaption></figure>
+<figure><img src="img/run-club.jpg" alt="Sheetal and a run club raising cans of Athleton after a riverside run"><figcaption>Cans up.<span>Saturday run club</span></figcaption></figure>
+<figure><img src="img/court-sip.jpg" alt="A player in a black tank drinking a can of Athleton on a basketball court"><figcaption>Halftime.<span>Courtside sip</span></figcaption></figure>
+<figure><img src="img/table.jpg" alt="Athleton cans on a table, one held by someone in an Athleton sweatshirt"><figcaption>Pass one over.<span>One for you, one for them</span></figcaption></figure>
+<figure><img src="img/runner.jpg" alt="A runner holding Athleton by the river with a bridge behind him"><figcaption>Long run, done.<span>Riverside miles</span></figcaption></figure>
+<figure><img src="img/court-cans.jpg" alt="Two cans of Athleton Berry Peachy on a gym floor"><figcaption>Double up.<span>Game day stock</span></figcaption></figure>
+<figure><img src="img/office-fridge.jpg" alt="Athleton cans stocked in an office fridge"><figcaption>Office fridge MVP.<span>Stocked at work</span></figcaption></figure>
+<figure><img src="img/sip.jpg" alt="A runner drinking a can of Athleton"><figcaption>Down in one.<span>Chuggable, no slosh</span></figcaption></figure>
+<figure><img src="img/cheers.jpg" alt="Two players clinking cans after a game"><figcaption>Good game.<span>Post-game cheers</span></figcaption></figure>
+<figure><img src="img/ice-bucket.jpg" alt="An ice bucket full of Athleton cans"><figcaption>On ice.<span>Party ready</span></figcaption></figure>
+<figure><img src="img/friends.jpg" alt="Friends sharing Athleton at a post-run social"><figcaption>Thirsty?<span>Post-run social</span></figcaption></figure>
+<figure><img src="img/bench-sip.jpg" alt="A man in a white T-shirt drinking Athleton on the gym bleachers"><figcaption>Back to back.<span>Between games</span></figcaption></figure>
+<figure><img src="img/smile.jpg" alt="A runner smiling with a can of Athleton"><figcaption>Post-run glow.<span>Run club recovery</span></figcaption></figure>
+<figure><img src="img/can-hold.jpg" alt="Close-up of Athleton Berry Peachy held in two hands"><figcaption>Grab one.<span>Still, smooth, chuggable</span></figcaption></figure>
 </div>
-<button type="button" class="rl-btn rl-prev off" aria-label="Previous photos" onclick="this.parentElement.querySelector('.rail').scrollBy({left:-1*Math.min(720,innerWidth*0.8),behavior:'smooth'})"><svg width="44" height="44" viewBox="5 3 14 18" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rl-btn rl-next" aria-label="Next photos" onclick="this.parentElement.querySelector('.rail').scrollBy({left:1*Math.min(720,innerWidth*0.8),behavior:'smooth'})"><svg width="44" height="44" viewBox="5 3 14 18" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-</div>
-</section>
-
-<section id="why" style="background: #000; color: #FFFEF2">
-<div class="wrap" style="padding-top: clamp(112px, 13vw, 192px); padding-bottom: clamp(112px, 13vw, 192px)">
-<p class="eye" style="color: #FFFEF2">The problem</p>
-<h2 class="dis" style="font-size: clamp(60px, 10vw, 150px)">More sodium <span style="color: #00FFFF">isn't</span><br>more recovery.</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; margin-top: 72px">
-<p style="flex: 1 1 360px; margin: 0; font-size: 19px; line-height: 1.6; color: #d9d8cc">Hydration drinks swing between almost no sodium and far too much. Most rely on added mineral salts, and many get sidetracked by caffeine, adaptogens, nootropics and mood boosters. Athleton sits in the middle on purpose, focused on recovery hydration, with electrolytes that start with nature.</p>
-</div>
-<div style="margin-top: 136px">
-<p style="margin: 0 0 132px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #d9d8cc">Sodium per serving across the hydration aisle</p>
-<div style="position: relative; height: 22px; border-radius: 999px; background: linear-gradient(90deg, #2b2b28 0%, #2b2b28 44%, #00FFFF 47.5%, #00FFFF 52.5%, #2b2b28 56%, #2b2b28 100%)">
-<div style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
-<span style="background: #00FFFF; color: #000; font-weight: 900; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 0 0 4px #000">Athleton 125 mg</span>
-<span style="width: 4px; height: 34px; background: #00FFFF"></span>
-<span style="width: 30px; height: 30px; border-radius: 50%; background: #000; border: 5px solid #00FFFF; box-sizing: border-box; margin-bottom: -4px"></span>
-</div>
-</div>
-<div style="position: relative; height: 48px; margin-top: 4px"><div style="position: absolute; left: 2%; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 2px; height: 14px; background: #FFFEF2"></span><span style="font-size: 15px; font-weight: 700; color: #d9d8cc; white-space: nowrap">5 mg</span></div><div style="position: absolute; left: 14%; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 2px; height: 14px; background: #FFFEF2"></span><span style="font-size: 15px; font-weight: 700; color: #d9d8cc; white-space: nowrap">10 mg</span></div><div style="position: absolute; left: 26%; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 2px; height: 14px; background: #FFFEF2"></span><span style="font-size: 15px; font-weight: 700; color: #d9d8cc; white-space: nowrap">20 mg</span></div><div style="position: absolute; left: 38%; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 2px; height: 14px; background: #FFFEF2"></span><span style="font-size: 15px; font-weight: 700; color: #d9d8cc; white-space: nowrap">50 mg</span></div><div style="position: absolute; left: 66%; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 2px; height: 14px; background: #FFFEF2"></span><span style="font-size: 15px; font-weight: 700; color: #d9d8cc; white-space: nowrap">300 mg</span></div><div style="position: absolute; left: 82%; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 2px; height: 14px; background: #FFFEF2"></span><span style="font-size: 15px; font-weight: 700; color: #d9d8cc; white-space: nowrap">500 mg</span></div><div style="position: absolute; left: 98%; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 2px; height: 14px; background: #FFFEF2"></span><span style="font-size: 15px; font-weight: 700; color: #d9d8cc; white-space: nowrap">1,000+ mg</span></div></div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase"><span style="color: #d9d8cc">Almost none</span><span style="text-align: center; color: #00FFFF">The sweet spot</span><span style="text-align: right; color: #d9d8cc">Supplement dose</span></div>
-</div>
-<div style="margin-top: 112px">
-<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 0">
-<div style="flex: 1 1 360px; background: #00FFFF; color: #000; border-radius: 24px; padding: 28px 32px; transform: rotate(-1deg)"><p class="scr" style="margin: 0; font-size: clamp(40px, 4vw, 56px); line-height: 1">“Smooth and very hydrating.”</p><p style="margin: 12px 0 0; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase">The feedback we hear most</p></div>
-<div style="flex: 1 1 360px; background: #FFFEF2; color: #000; border-radius: 24px; padding: 28px 32px; transform: rotate(1deg)"><p class="scr" style="margin: 0; font-size: clamp(40px, 4vw, 56px); line-height: 1">“Chuggable. No slosh, no cramps.”</p><p style="margin: 12px 0 0; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase">What runners keep telling us</p></div>
-</div>
-</div>
+<button type="button" class="rl-btn rl-prev off" aria-label="Previous photos" onclick="this.parentElement.querySelector('.rail').scrollBy({left:-1*Math.min(720,innerWidth*0.8),behavior:'smooth'})"><svg width="44" height="44" viewBox="5 3 14 18" fill="none" stroke="#00FFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rl-btn rl-next" aria-label="Next photos" onclick="this.parentElement.querySelector('.rail').scrollBy({left:1*Math.min(720,innerWidth*0.8),behavior:'smooth'})"><svg width="44" height="44" viewBox="5 3 14 18" fill="none" stroke="#00FFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 </section>
 
-<section id="play" style="padding-top: clamp(124px, 14vw, 200px); padding-bottom: clamp(80px, 8vw, 124px)">
-<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<section id="why" class="dark why pad">
+<div class="w">
+<p class="lab cy">The problem</p>
+<h2 class="d">More sodium <span class="cy">isn't</span><br>more recovery.</h2>
+<div class="lead soft">
+<p style="margin: 0">Hydration drinks swing between almost no sodium and far too much. Most rely on added mineral salts, and many get sidetracked by caffeine, adaptogens, nootropics and mood boosters. Athleton sits in the middle on purpose, focused on recovery hydration, with electrolytes that start with nature.</p>
+</div>
+<div class="scale">
+<p class="t">Sodium per serving across the hydration aisle</p>
+<div class="bar">
+<div class="pin">
+<span>Athleton 125 mg</span>
+<span></span>
+<span></span>
+</div>
+<div class="spot"></div>
+</div>
+<div class="ticks"><div style="left: 2%"><span></span><span>5 mg</span></div><div style="left: 14%"><span></span><span>10 mg</span></div><div style="left: 26%"><span></span><span>20 mg</span></div><div style="left: 38%"><span></span><span>50 mg</span></div><div style="left: 66%"><span></span><span>300 mg</span></div><div style="left: 82%"><span></span><span>500 mg</span></div><div style="left: 98%"><span></span><span>1,000+ mg</span></div></div>
+<div class="zones"><span>Almost none</span><span>The sweet spot</span><span>Supplement dose</span></div>
+</div>
 <div>
-<p class="eye">Everyday recovery hydration</p>
-<h2 class="dis" style="font-size: clamp(60px, 9vw, 132px)">Different days,<br><span class="hl">same goal.</span></h2>
+<div class="quotes">
+<div><p class="scr">“Smooth and very hydrating.”</p><p>The feedback we hear most</p></div>
+<div><p class="scr">“Chuggable. No slosh, no cramps.”</p><p>What runners keep telling us</p></div>
 </div>
 </div>
-<div class="wrap occ" style="display: grid; gap: 24px; margin-top: 68px"><div style="border-top: 3px solid #000; padding-top: 18px"><h3 class="dis" style="font-size: 40px; margin: 0 0 10px">Work</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3a3a35">Heads-down hours where stepping away breaks your focus, back-to-back meetings and travel days, with this morning's water bottle still full.</p></div><div style="border-top: 3px solid #000; padding-top: 18px"><h3 class="dis" style="font-size: 40px; margin: 0 0 10px">Family</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3a3a35">Pickup to practice to weekend games, with barely a sip all day. And one you're happy to share at home.</p></div><div style="border-top: 3px solid #000; padding-top: 18px"><h3 class="dis" style="font-size: 40px; margin: 0 0 10px">Fitness</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3a3a35">Run clubs, Pilates, spin and strength, where a heavy drink is the last thing you want.</p></div><div style="border-top: 3px solid #000; padding-top: 18px"><h3 class="dis" style="font-size: 40px; margin: 0 0 10px">Sports</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3a3a35">Weekend leagues, pickleball, padel and tennis. Chug it and go again.</p></div><div style="border-top: 3px solid #000; padding-top: 18px"><h3 class="dis" style="font-size: 40px; margin: 0 0 10px">Social</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3a3a35">Dinners out, weekend plans and nights out, with or without a drink.</p></div></div>
+</div>
 </section>
 
-<section id="teams" style="background: #000; color: #FFFEF2">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 88px); padding-top: clamp(112px, 13vw, 180px); padding-bottom: clamp(112px, 13vw, 180px)">
-<div style="flex: 1 1 360px; min-width: 0">
-<p class="eye" style="color: #FFFEF2">Teams, clubs and races</p>
-<h2 class="dis" style="font-size: clamp(56px, 7vw, 100px)">Team<br><span style="color: #00FFFF">orders.</span></h2>
-<p style="margin: 28px 0 0; font-size: 19px; line-height: 1.55; color: #d9d8cc; max-width: 460px">Leagues, clubs, run crews, races and weekend tournaments. Tell us what you need and we'll come back with pricing and delivery options. We strive to respond within 12 hours.</p>
-<div style="display: grid; gap: 14px; margin-top: 32px; font-size: 17px; font-weight: 700">
-<div style="display: flex; gap: 14px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 50%; background: #00FFFF; flex: none"></span>Qualifying team orders get a free case</div>
-<div style="display: flex; gap: 14px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 50%; background: #00FFFF; flex: none"></span>Cases for practices, games and race day</div>
-<div style="display: flex; gap: 14px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 50%; background: #00FFFF; flex: none"></span>Delivery across NY, NJ and CT</div>
-<div style="display: flex; gap: 14px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 50%; background: #00FFFF; flex: none"></span>One-off orders or a regular supply</div>
+<section id="play" class="play pad">
+<div class="w">
+<div>
+<div>
+<p class="lab">Everyday recovery hydration</p>
+<h2 class="d">Different times,<br><span>same goals.</span></h2>
 </div>
 </div>
-<div style="flex: 1 1 480px; min-width: 0; background: #FFFEF2; color: #000; border-radius: 28px; align-self: flex-start; overflow: hidden">
-<form class="js-form f3" data-subject="Team order request, Athleton" data-klaviyo-list="XT7WnJ" data-source="Team orders form" action="mailto:sheetal@athletonofficial.com?subject=Team%20order%20request" method="post" enctype="text/plain" style="display: grid;  gap: 24px; padding: clamp(28px, 4vw, 44px)">
+<div class="occ"><div><h3 class="d">Work</h3><p>Heads-down hours where stepping away breaks your focus, back-to-back meetings and travel days, with this morning's water bottle still full.</p></div><div><h3 class="d">Family</h3><p>Pickup to practice to weekend games, with barely a sip all day. And one you're happy to share at home.</p></div><div><h3 class="d">Fitness</h3><p>Run clubs, Pilates, spin and strength, where a heavy drink is the last thing you want.</p></div><div><h3 class="d">Sports</h3><p>Weekend leagues, pickleball, padel and tennis. Chug it and go again.</p></div><div><h3 class="d">Social</h3><p>Dinners out, weekend plans and nights out, with or without a drink.</p></div></div>
+</div>
+</section>
+
+<section id="teams" class="dark pad">
+<div class="w two">
+<div>
+<p class="lab cy">Teams, clubs and races</p>
+<h2 class="d">Team<br><span class="cy">orders.</span></h2>
+<p class="body soft">Leagues, clubs, run crews, races and weekend tournaments. Tell us what you need and we'll come back with pricing and delivery options. We strive to respond within 12 hours.</p>
+<div class="chk">
+<div><span></span>Qualifying team orders get a free case</div>
+<div><span></span>Cases for practices, games and race day</div>
+<div><span></span>Free weekly delivery across the NY metro area</div>
+<div><span></span>One-off orders or a regular supply</div>
+</div>
+</div>
+<div>
+<form class="js-form" data-subject="Team order request, Athleton" data-klaviyo-list="XT7WnJ" data-source="Team orders form" action="mailto:sheetal@athletonofficial.com?subject=Team%20order%20request" method="post" enctype="text/plain">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
-<label class="field">Phone<input type="tel" name="phone" autocomplete="tel"></label>
-<label class="field">ZIP code<input type="text" name="zip" inputmode="numeric" autocomplete="postal-code"></label>
-<button type="submit" class="btn" style="grid-column: 1 / -1; background: #00FFFF; color: #000">Request team order</button>
-<p style="grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.5; opacity: .75">By submitting, you agree to get emails from Athleton. Unsubscribe anytime. <a href="privacy.html" style="color: inherit; text-decoration: underline">Privacy policy</a>.</p>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label>ZIP code<input type="text" name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+<button type="submit" class="btn solid">Request team order</button>
+<p class="fine">By submitting, you agree to get emails from Athleton. Unsubscribe anytime. <a href="privacy.html">Privacy policy</a>.</p>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>
 </div>
 </div>
 </section>
 
-<section id="story" class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(48px, 7vw, 104px); align-items: center; padding-top: clamp(124px, 14vw, 200px); padding-bottom: clamp(124px, 14vw, 200px)">
-<div style="flex: 1 1 340px; min-width: 0; max-width: 460px; position: relative">
-<div style="position: relative; border: 3px solid #000; border-radius: 28px; overflow: hidden; box-shadow: -12px 12px 0 #00FFFF">
-<img src="img/founder.jpg" alt="Athleton founder Sheetal Rao smiling in an Athleton cap and headphones under a bright blue sky" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; display: block">
+<section id="story" class="story">
+<div class="bg">
+<div style="position: absolute; inset: 0">
+<img src="img/founder.jpg" alt="Athleton founder Sheetal Rao smiling in an Athleton cap and headphones under a bright blue sky">
 </div>
 </div>
-<div style="flex: 1 1 480px; min-width: 0">
-<p class="eye">The founder</p>
-<h2 class="dis" style="font-size: clamp(56px, 7.6vw, 112px)">I am the <span class="hl">customer.</span></h2>
-<p style="margin: 28px 0 16px; font-size: 19px; line-height: 1.6; color: #3a3a35">Twenty years in tech. A lifetime around food science. Now one brand. I was a software engineer at Spotify and Brex and CTO of ReSpark, but I grew up in my parents' labs. They're scientists in food science, biotech, microbiology and immunology, and I spent hours there every week, learning by osmosis.</p>
-<p style="margin: 0 0 16px; font-size: 19px; line-height: 1.6; color: #3a3a35">The spark was my own day. A workout and school drop-off, then straight into meetings, pickups, the dog walk and dinner with friends. My water bottle was empty by mid-morning, and I couldn't find a drink I felt good about, without too much sodium, too much sugar or add-ins like adaptogens, nootropics and mood boosters. And when my daughter reached for it, I wanted to feel good about that too.</p>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #3a3a35">So I focused on one thing. Recovery hydration for everyday active lives.</p>
-<p class="scr" style="margin: 26px 0 0; font-size: 60px; line-height: 1">Sheetal Rao</p>
-<span style="display: inline-block; margin-top: 10px; background: #000; color: #FFFEF2; padding: 7px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase">Founder and CEO. Woman owned.</span>
+<div class="w pad txt-wrap">
+<div class="txt">
+<p class="lab cy">The founder</p>
+<h2 class="d">I am the <span class="cy">customer.</span></h2>
+<p class="t" style="margin-top: 32px">Twenty years in tech. A lifetime around food science. Now one brand. I was a software engineer at Spotify and Brex and CTO of ReSpark, but I grew up in my parents' labs. They're scientists in food science, biotech, microbiology and immunology, and I spent hours there every week, learning by osmosis.</p>
+<p class="t">The spark was my own day. A workout and school drop-off, then straight into meetings, pickups, the dog walk and dinner with friends. My water bottle was empty by mid-morning, and I couldn't find a drink I felt good about, without too much sodium, too much sugar or add-ins like adaptogens, nootropics and mood boosters. And when my daughter reached for it, I wanted to feel good about that too.</p>
+<p class="t" style="font-weight: 700; color: #FFFEF2">So I focused on one thing. Recovery hydration for everyday active lives.</p>
+<p class="scr sig">Sheetal Rao</p>
+<span class="role">Founder and CEO. Woman owned.</span>
+</div>
 </div>
 </section>
 
-<section id="stock" style="background: #00FFFF">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 88px); padding-top: clamp(100px, 11vw, 168px); padding-bottom: clamp(100px, 11vw, 168px)">
-<div style="flex: 1 1 360px; min-width: 0">
-<p class="eye eye-dark" style="color: #000">Offices, studios, retailers and distributors</p>
-<h2 class="dis" style="font-size: clamp(48px, 5.6vw, 84px)">Stock<br>Athleton.</h2>
-<p style="margin: 28px 0 0; font-size: 19px; line-height: 1.55; max-width: 440px">Put Athleton in your office fridge, on your studio counter, on your shelves or on your route. One recovery hydration drink for work, workouts, pickups and everything in between. We're opening new accounts across NY, NJ and CT now, and we strive to respond within 12 hours.</p>
+<section id="stock" class="stock pad">
+<div class="w two">
+<div>
+<p class="lab">Offices, studios, retailers and distributors</p>
+<h2 class="d">Stock<br>Athleton.</h2>
+<p class="body">Put Athleton in your office fridge, on your studio counter, on your shelves or on your route. One recovery hydration drink for work, workouts, pickups and everything in between. We're opening new accounts across NY, NJ and CT now, and we strive to respond within 12 hours.</p>
 </div>
-<form class="js-form f3" data-subject="Stock Athleton inquiry" data-klaviyo-list="YfqHTn" data-source="Stock Athleton form" action="mailto:sheetal@athletonofficial.com?subject=Stock%20Athleton%20inquiry" method="post" enctype="text/plain" style="flex: 1 1 480px; min-width: 0; align-self: flex-start; display: grid;  gap: 24px; align-content: start; background: #FFFEF2; border: 3px solid #000; border-radius: 28px; padding: clamp(28px, 4vw, 44px); box-shadow: 10px 10px 0 #000">
+<form class="js-form" data-subject="Stock Athleton inquiry" data-klaviyo-list="YfqHTn" data-source="Stock Athleton form" action="mailto:sheetal@athletonofficial.com?subject=Stock%20Athleton%20inquiry" method="post" enctype="text/plain">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
-<label class="field">Phone<input type="tel" name="phone" autocomplete="tel"></label>
-<label class="field">ZIP code<input type="text" name="zip" inputmode="numeric" autocomplete="postal-code"></label>
-<button type="submit" class="btn" style="grid-column: 1 / -1; background: #000; color: #00FFFF; box-shadow: none">Stock Athleton</button>
-<p style="grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.5; opacity: .75">By submitting, you agree to get emails from Athleton. Unsubscribe anytime. <a href="privacy.html" style="color: inherit; text-decoration: underline">Privacy policy</a>.</p>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label>ZIP code<input type="text" name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+<button type="submit" class="btn solid">Stock Athleton</button>
+<p class="fine">By submitting, you agree to get emails from Athleton. Unsubscribe anytime. <a href="privacy.html">Privacy policy</a>.</p>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>
 </div>
 </section>
 
-<section class="wrap" style="padding-top: clamp(124px, 14vw, 200px); padding-bottom: clamp(124px, 14vw, 200px)">
-<div style="display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 6vw, 96px)">
-<div style="flex: 1 1 300px">
-<p class="eye">Good questions</p>
-<h2 class="dis" style="font-size: clamp(64px, 9vw, 132px)">FAQ</h2>
+<section class="pad">
+<div class="w faq">
+<div>
+<p class="lab">Good questions</p>
+<h2 class="d">FAQ</h2>
 </div>
-<div style="flex: 2 1 520px; border-top: 2px solid #000">
-<details style="border-bottom: 2px solid #000; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 21px; font-weight: 700">Why is it called recovery hydration?<span style="font-size: 26px">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3a3a35">Because it does two jobs in one can. Organic coconut water and just enough sodium make it easy for your body to absorb what you drink, and prickly pear extract is known for its recovery properties. Hydration and recovery together, for everyday active lives.</p></details>
-<details style="border-bottom: 2px solid #000; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 21px; font-weight: 700">Where can I buy Athleton?<span style="font-size: 26px">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3a3a35">Our online store is opening soon. Until then, teams can order cases through Team orders, and offices, studios, retailers and distributors can reach us through Stock Athleton.</p></details>
-<details style="border-bottom: 2px solid #000; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 21px; font-weight: 700">Is it sparkling?<span style="font-size: 26px">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3a3a35">No, Athleton is still. It's hypotonic, so it's easy for your body to absorb, and it goes down with no slosh.</p></details>
-<details style="border-bottom: 2px solid #000; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 21px; font-weight: 700">Where do the electrolytes come from?<span style="font-size: 26px">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3a3a35">Our electrolytes start with organic coconut water. Each 12 oz can has five electrolytes and more than 300 mg in total, including 125 mg of sodium, 170 mg of potassium, 20 mg of calcium and 10 mg of magnesium, plus chloride. Potassium, magnesium and calcium all come from coconut water, with a little sodium citrate added to round out the sodium.</p></details>
-<details style="border-bottom: 2px solid #000; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 21px; font-weight: 700">Why not more sodium?<span style="font-size: 26px">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3a3a35">More sodium isn't more recovery, and it isn't more hydration. We use just enough sodium to help your body absorb what you drink, not enough to add to your salt load. The daily limit is under 2,300 mg, and most of us already go over it. For a long, sweaty session, have a second Athleton or mix in your electrolyte supplement.</p></details>
-<details style="border-bottom: 2px solid #000; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 21px; font-weight: 700">Is it sweetened?<span style="font-size: 26px">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3a3a35">Athleton has 0 g of added sugar. It's naturally sweetened with coconut water and a touch of V50 monk fruit. The 2 g of sugar in each can comes from the organic coconut water.</p></details>
-<details style="border-bottom: 2px solid #000; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 21px; font-weight: 700">Is it gentle on the stomach?<span style="font-size: 26px">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3a3a35">It's hydration for when your appetite and thirst are low. Still, light at about 25 calories, and easy to finish.</p></details>
-<details style="border-bottom: 2px solid #000; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 21px; font-weight: 700">Does it have caffeine?<span style="font-size: 26px">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3a3a35">No. We chose to leave out caffeine, glycerin, artificial sweeteners, artificial colors, fizz, adaptogens, nootropics and mood boosters.</p></details>
-<details style="border-bottom: 2px solid #000; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 21px; font-weight: 700">Is it kid friendly?<span style="font-size: 26px">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3a3a35">We made Athleton with organic coconut water and prickly pear extract, with no caffeine, no artificial colors and no artificial sweeteners. If you have specific concerns about your child, please check with your pediatrician.</p></details>
+<div class="list">
+<details><summary>Why is it called recovery hydration?<span>+</span></summary><p>Because it does two jobs in one can. Organic coconut water and just enough sodium make it easy for your body to absorb what you drink, and prickly pear extract is known for its recovery properties. Hydration and recovery together, for everyday active lives.</p></details>
+<details><summary>Where can I buy Athleton?<span>+</span></summary><p>Our online store is opening soon. Until then, teams can order cases through Team orders, and offices, studios, retailers and distributors can reach us through Stock Athleton.</p></details>
+<details><summary>Is it sparkling?<span>+</span></summary><p>No, Athleton is still. It's hypotonic, so it's easy for your body to absorb, and it goes down with no slosh.</p></details>
+<details><summary>Where do the electrolytes come from?<span>+</span></summary><p>Our electrolytes start with organic coconut water. Each 12 oz can has five electrolytes and more than 300 mg in total, including 125 mg of sodium, 170 mg of potassium, 20 mg of calcium and 10 mg of magnesium, plus chloride. Potassium, magnesium and calcium all come from coconut water, with a little sodium citrate added to round out the sodium.</p></details>
+<details><summary>Why not more sodium?<span>+</span></summary><p>More sodium isn't more recovery, and it isn't more hydration. We use just enough sodium to help your body absorb what you drink, not enough to add to your salt load. The daily limit is under 2,300 mg, and most of us already go over it. For a long, sweaty session, have a second Athleton or mix in your electrolyte supplement.</p></details>
+<details><summary>Is it sweetened?<span>+</span></summary><p>Athleton has 0 g of added sugar. It's naturally sweetened with coconut water and a touch of V50 monk fruit. The 2 g of sugar in each can comes from the organic coconut water.</p></details>
+<details><summary>Is it gentle on the stomach?<span>+</span></summary><p>It's hydration for when your appetite and thirst are low. Still, light at about 25 calories, and easy to finish.</p></details>
+<details><summary>Does it have caffeine?<span>+</span></summary><p>No. We chose to leave out caffeine, glycerin, artificial sweeteners, artificial colors, fizz, adaptogens, nootropics and mood boosters.</p></details>
+<details><summary>Is it kid friendly?<span>+</span></summary><p>We made Athleton with organic coconut water and prickly pear extract, with no caffeine, no artificial colors and no artificial sweeteners. If you have specific concerns about your child, please check with your pediatrician.</p></details>
 </div>
 </div>
 </section>
 
-<footer style="background: #000; color: #FFFEF2">
-<div class="st" style="height: clamp(48px, 6vw, 80px); --s: clamp(22px, 2.6vw, 40px)"></div>
-<div class="wrap" style="padding-top: 80px; padding-bottom: 36px">
-<img src="img/athleton-wordmark.png" alt="Athleton" style="width: 100%; display: block">
-<p class="scr" style="font-size: clamp(48px, 6.4vw, 92px); margin: 10px 0 0; text-align: right; line-height: 1">For the love of play.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; margin-top: 88px; padding-top: 32px; border-top: 1px solid #333; font-size: 15px; line-height: 1.9; color: #d9d8cc">
-<div style="flex: 1 1 200px"><div style="font-weight: 800; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: #00FFFF; margin-bottom: 10px">Explore</div><a href="#drink" style="text-decoration: none">The drink</a><br><a href="#teams" style="text-decoration: none">Team orders</a><br><a href="#stock" style="text-decoration: none">Stock Athleton</a><br><a href="#story" style="text-decoration: none">Our story</a></div>
-<div style="flex: 1 1 240px"><div style="font-weight: 800; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: #00FFFF; margin-bottom: 10px">Say hi</div><a href="https://www.instagram.com/athletonofficial/" style="text-decoration: none">@athletonofficial</a><br><a href="mailto:sheetal@athletonofficial.com" style="text-decoration: none">sheetal@athletonofficial.com</a></div>
+<footer>
+<div class="st"></div>
+<div class="w">
+<img class="wm" src="img/athleton-wordmark.png" alt="Athleton">
+<p class="scr">For the love of play.</p>
+<div class="cols">
+<div><div class="k">Explore</div><a href="#drink">The drink</a><br><a href="#teams">Team orders</a><br><a href="#stock">Stock Athleton</a><br><a href="#story">Our story</a></div>
+<div><div class="k">Say hi</div><a href="https://www.instagram.com/athletonofficial/">@athletonofficial</a><br><a href="mailto:sheetal@athletonofficial.com">sheetal@athletonofficial.com</a></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #bdbcb0"><span>© 2026 Athleton Inc. All rights reserved.</span><span><a href="privacy.html" style="text-decoration: none">Privacy</a> · Proudly woman owned</span></div>
+<div class="legal"><span>© 2026 Athleton Inc. All rights reserved.</span><span><a href="privacy.html">Privacy</a> · Proudly woman owned</span></div>
 </div>
 </footer>
 
 </div>
+
 <script>
 (function(){
   var TO='sheetal@athletonofficial.com', ENDPOINT='https://formsubmit.co/ajax/'+TO;
