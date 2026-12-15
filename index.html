@@ -242,6 +242,21 @@ form.js-form{grid-template-columns:1fr}
 @media (max-width:900px){.story{flex-direction:column;align-items:stretch;min-height:0}.story .bg{position:relative;left:0;height:78vw;max-height:620px}.story .txt{max-width:none}}
 .story h2{font-size:clamp(56px,5.6vw,92px)}
 .fb-shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.4) 40%,rgba(0,0,0,.9) 100%)!important}
+.stack{position:relative;cursor:grab;touch-action:pan-y;user-select:none;outline:none}
+.stack:focus-visible{outline:3px solid var(--y);outline-offset:6px}
+.stack .frame{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s,box-shadow .5s;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.stack .front{position:relative;z-index:2;transform:none}
+.stack .back{position:absolute;inset:0;z-index:1;transform:translate(26px,22px);filter:brightness(.72)}
+.stack .frame img{pointer-events:none}
+.stack.swap .front{animation:sendback .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes sendback{0%{transform:translate(0,0)}45%{transform:translate(-60%,0)}100%{transform:translate(0,0)}}
+.can .tag{z-index:3}
+.stack-dots{display:flex;gap:8px;justify-content:center;margin-top:34px}
+.stack-dots span{width:8px;height:8px;border-radius:50%;background:#555;transition:background .3s,width .3s}
+.stack-dots span.on{background:var(--y);width:22px;border-radius:4px}
+.can:hover img{transform:none}
+@media (max-width:760px){.stack .back{transform:translate(12px,12px)}.can{margin-right:14px}}
+.drink{overflow:hidden}
 </style>
 </head>
 <body>
@@ -322,12 +337,20 @@ form.js-form{grid-template-columns:1fr}
 <section id="drink" class="drink pad">
 <div class="w grid">
 <div class="can">
-<div class="frame">
+<div class="stack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Berry Peachy photos, swipe or tap to see the next one">
+<div class="frame front">
 <div class="st"></div>
-<div><img src="img/court-can.jpg" alt="A can of Athleton Berry Peachy standing on a basketball court"></div>
+<div><img src="img/slt-can.jpg" alt="A can of Athleton Berry Peachy in front of a glowing blue neon sign" style="object-position: 50% 88%"></div>
 <div class="st"></div>
 </div>
+<div class="frame back" aria-hidden="true">
+<div class="st"></div>
+<div><img src="img/court-can.jpg" alt="A can of Athleton Berry Peachy standing on a basketball court" style="object-position: 50% 55%"></div>
+<div class="st"></div>
+</div>
+</div>
 <span class="tag">Berry Peachy</span>
+<div class="stack-dots" aria-hidden="true"><span class="on"></span><span></span></div>
 </div>
 <div>
 <p class="lab cy">Athleton Recovery Hydration</p>
@@ -356,7 +379,7 @@ Five electrolytes, 300+ mg a can. Sodium 125 mg, potassium 170 mg, calcium 20 mg
 <section id="community" class="comm pad">
 <div class="w"><h3 class="d">In the <span style="color: transparent; -webkit-text-stroke: 1.5px #000">wild.</span></h3></div>
 <div class="rail-wrap">
-<div class="rail" onscroll="var p=this.parentElement,m=this.scrollWidth-this.clientWidth-60;p.querySelector('.rl-prev').classList.toggle('off',this.scrollLeft<60);p.querySelector('.rl-next').classList.toggle('off',this.scrollLeft>
+<div class="rail" onscroll="var p=this.parentElement,m=this.scrollWidth-this.clientWidth-60;p.querySelector('.rl-prev').classList.toggle('off',this.scrollLeft&lt;60);p.querySelector('.rl-next').classList.toggle('off',this.scrollLeft&gt;m)">
 <figure><img src="img/run-club.jpg" alt="Sheetal and a run club raising cans of Athleton after a riverside run"><figcaption>Cans up.</figcaption></figure>
 <figure><img src="img/event-group.jpg" alt="Sheetal and three women smiling in front of a neon sign, Sheetal holding out a can of Athleton" style="object-position: 50% 40%"><figcaption>Good company.</figcaption></figure>
 <figure><img src="img/table-wine.jpg" alt="Cans of Athleton Berry Peachy on a table next to a bottle of wine, with someone in an Athleton sweatshirt behind" style="object-position: 50% 60%"><figcaption>Pass one over.</figcaption></figure>
@@ -566,6 +589,23 @@ Five electrolytes, 300+ mg a can. Sodium 125 mg, potassium 170 mg, calcium 20 mg
       }).finally(function(){ btn.disabled=false; btn.textContent=label; });
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var st=document.querySelector('.stack'); if(!st) return;
+  var dots=document.querySelectorAll('.stack-dots span'), idx=0, x0=null, moved=false;
+  function next(){
+    var f=st.querySelector('.front'), b=st.querySelector('.back');
+    f.classList.remove('front'); f.classList.add('back'); f.setAttribute('aria-hidden','true');
+    b.classList.remove('back'); b.classList.add('front'); b.removeAttribute('aria-hidden');
+    st.classList.remove('swap'); void st.offsetWidth; st.classList.add('swap');
+    idx=1-idx; dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});
+  }
+  st.addEventListener('pointerdown',function(e){x0=e.clientX;moved=false;});
+  st.addEventListener('pointerup',function(e){ if(x0===null) return; var dx=e.clientX-x0; x0=null; if(Math.abs(dx)>30||!moved) next(); });
+  st.addEventListener('pointermove',function(e){ if(x0!==null&&Math.abs(e.clientX-x0)>8) moved=true; });
+  st.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='Enter'||e.key===' '){e.preventDefault();next();} });
 })();
 </script>
 </body>
