@@ -214,7 +214,7 @@ form.js-form{grid-template-columns:1fr}
 @media (prefers-reduced-motion:reduce){.tk{animation:none}}
 /* hero option A */
 .fb{position:relative;height:min(92vh,880px);min-height:640px;color:var(--c);overflow:hidden;background:var(--k);text-align:center}
-.fb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%}
 .fb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.3) 50%,rgba(0,0,0,.9) 100%)}
 .fb .in{position:absolute;left:0;right:0;bottom:0;z-index:2}
 .fb-in{padding-bottom:64px;display:flex;flex-direction:column;align-items:center}
@@ -230,7 +230,7 @@ form.js-form{grid-template-columns:1fr}
 .lead-t{font-size:18px;line-height:1.75;margin:0 0 18px}
 .lead-b2{font-size:20px;font-weight:700;line-height:1.5;margin:0}
 @media (max-width:900px){.life-grid{grid-template-columns:1fr}}
-@media (max-width:760px){.fb{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-top:56vh}.fb h1{font-size:11.5vw}.fb .in{position:relative}.fb-in{padding-bottom:44px}.fb-img{object-position:50% 30%}}
+@media (max-width:760px){.fb{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-top:56vh}.fb h1{font-size:11.5vw}.fb .in{position:relative}.fb-in{padding-bottom:44px}.fb-img{object-position:12% 50%}}
 .pill-lab{display:inline-flex;align-items:center;gap:12px;background:var(--k);color:var(--c);padding:10px 20px 10px 16px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0 0 22px}.pill-lab:before{content:"";width:28px;height:2px;background:var(--y)}
 .fb-img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.fb:hover .fb-img{transform:scale(1.05)}@media (prefers-reduced-motion:reduce){.fb-img{transition:none}.fb:hover .fb-img{transform:none}}
 /* founder: photo on the right, text on black so the face stays clear */
@@ -241,6 +241,7 @@ form.js-form{grid-template-columns:1fr}
 .story .txt{max-width:min(560px,calc(50vw - max((100vw - 1240px) / 2, 0px) - clamp(24px, 5vw, 64px) - 64px))}
 @media (max-width:900px){.story{flex-direction:column;align-items:stretch;min-height:0}.story .bg{position:relative;left:0;height:78vw;max-height:620px}.story .txt{max-width:none}}
 .story h2{font-size:clamp(56px,5.6vw,92px)}
+.fb-shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.4) 40%,rgba(0,0,0,.9) 100%)!important}
 </style>
 </head>
 <body>
@@ -259,7 +260,7 @@ form.js-form{grid-template-columns:1fr}
 </div>
 
 <section id="top" class="fb">
-<img src="img/court-cans.jpg" alt="Two cans of Athleton Berry Peachy on a gym floor" class="fb-img">
+<img src="img/meet-athleton.jpg" alt="A hand holding a can of Athleton Berry Peachy in front of a Meet Athleton board" class="fb-img">
 <div class="fb-shade"></div>
 <div class="in">
 <div class="w fb-in">
@@ -355,20 +356,27 @@ Five electrolytes, 300+ mg a can. Sodium 125 mg, potassium 170 mg, calcium 20 mg
 <section id="community" class="comm pad">
 <div class="w"><h3 class="d">In the <span style="color: transparent; -webkit-text-stroke: 1.5px #000">wild.</span></h3></div>
 <div class="rail-wrap">
-<div class="rail" onscroll="var p=this.parentElement,m=this.scrollWidth-this.clientWidth-60;p.querySelector('.rl-prev').classList.toggle('off',this.scrollLeft<60);p.querySelector('.rl-next').classList.toggle('off',this.scrollLeft>m)">
-<figure><img src="img/run-club.jpg" alt="Sheetal and a run club raising cans of Athleton after a riverside run"><figcaption>Cans up.<span>Saturday run club</span></figcaption></figure>
-<figure><img src="img/court-sip.jpg" alt="A player in a black tank drinking a can of Athleton on a basketball court"><figcaption>Halftime.<span>Courtside sip</span></figcaption></figure>
-<figure><img src="img/table.jpg" alt="Athleton cans on a table, one held by someone in an Athleton sweatshirt"><figcaption>Pass one over.<span>One for you, one for them</span></figcaption></figure>
-<figure><img src="img/runner.jpg" alt="A runner holding Athleton by the river with a bridge behind him"><figcaption>Long run, done.<span>Riverside miles</span></figcaption></figure>
-<figure><img src="img/court-cans.jpg" alt="Two cans of Athleton Berry Peachy on a gym floor"><figcaption>Double up.<span>Game day stock</span></figcaption></figure>
-<figure><img src="img/office-fridge.jpg" alt="Athleton cans stocked in an office fridge"><figcaption>Office fridge MVP.<span>Stocked at work</span></figcaption></figure>
-<figure><img src="img/sip.jpg" alt="A runner drinking a can of Athleton"><figcaption>Down in one.<span>Chuggable, no slosh</span></figcaption></figure>
-<figure><img src="img/cheers.jpg" alt="Two players clinking cans after a game"><figcaption>Good game.<span>Post-game cheers</span></figcaption></figure>
-<figure><img src="img/ice-bucket.jpg" alt="An ice bucket full of Athleton cans"><figcaption>On ice.<span>Party ready</span></figcaption></figure>
-<figure><img src="img/friends.jpg" alt="Friends sharing Athleton at a post-run social"><figcaption>Thirsty?<span>Post-run social</span></figcaption></figure>
-<figure><img src="img/bench-sip.jpg" alt="A man in a white T-shirt drinking Athleton on the gym bleachers"><figcaption>Back to back.<span>Between games</span></figcaption></figure>
-<figure><img src="img/smile.jpg" alt="A runner smiling with a can of Athleton"><figcaption>Post-run glow.<span>Run club recovery</span></figcaption></figure>
-<figure><img src="img/can-hold.jpg" alt="Close-up of Athleton Berry Peachy held in two hands"><figcaption>Grab one.<span>Still, smooth, chuggable</span></figcaption></figure>
+<div class="rail" onscroll="var p=this.parentElement,m=this.scrollWidth-this.clientWidth-60;p.querySelector('.rl-prev').classList.toggle('off',this.scrollLeft<60);p.querySelector('.rl-next').classList.toggle('off',this.scrollLeft>
+<figure><img src="img/run-club.jpg" alt="Sheetal and a run club raising cans of Athleton after a riverside run"><figcaption>Cans up.</figcaption></figure>
+<figure><img src="img/event-group.jpg" alt="Sheetal and three women smiling in front of a neon sign, Sheetal holding out a can of Athleton" style="object-position: 50% 40%"><figcaption>Good company.</figcaption></figure>
+<figure><img src="img/table-wine.jpg" alt="Cans of Athleton Berry Peachy on a table next to a bottle of wine, with someone in an Athleton sweatshirt behind" style="object-position: 50% 60%"><figcaption>Pass one over.</figcaption></figure>
+<figure><img src="img/court-sip.jpg" alt="A player in a black tank drinking a can of Athleton on a basketball court"><figcaption>Halftime.</figcaption></figure>
+<figure><img src="img/runner.jpg" alt="A runner holding Athleton by the river with a bridge behind him"><figcaption>Long run, done.</figcaption></figure>
+<figure><img src="img/event-table.jpg" alt="A woman picking up a can of Athleton from an ice bucket beside a Meet Athleton board" style="object-position: 62% 50%"><figcaption>Self-serve.</figcaption></figure>
+<figure><img src="img/office-fridge.jpg" alt="Athleton cans stocked in an office fridge"><figcaption>Office fridge MVP.</figcaption></figure>
+<figure><img src="img/court-cans.jpg" alt="Two cans of Athleton Berry Peachy on a gym floor"><figcaption>Double up.</figcaption></figure>
+<figure><img src="img/event-sip.jpg" alt="A woman with red hair drinking a can of Athleton Berry Peachy" style="object-position: 45% 40%"><figcaption>First sip.</figcaption></figure>
+<figure><img src="img/sip.jpg" alt="A runner drinking a can of Athleton"><figcaption>Down in one.</figcaption></figure>
+<figure><img src="img/ice-bucket.jpg" alt="An ice bucket full of Athleton cans"><figcaption>On ice.</figcaption></figure>
+<figure><img src="img/studio-sip.jpg" alt="A woman drinking Athleton in a fitness studio lit by a neon sign" style="object-position: 48% 40%"><figcaption>Class dismissed.</figcaption></figure>
+<figure><img src="img/cheers.jpg" alt="Two players clinking cans after a game"><figcaption>Good game.</figcaption></figure>
+<figure><img src="img/friends.jpg" alt="Friends sharing Athleton at a post-run social"><figcaption>Thirsty?</figcaption></figure>
+<figure><img src="img/event-chat.jpg" alt="People chatting around the Athleton table at a studio event" style="object-position: 55% 50%"><figcaption>Talking shop.</figcaption></figure>
+<figure><img src="img/smile.jpg" alt="A runner smiling with a can of Athleton"><figcaption>Post-run glow.</figcaption></figure>
+<figure><img src="img/bench-sip.jpg" alt="A man in a white T-shirt drinking Athleton on the gym bleachers"><figcaption>Back to back.</figcaption></figure>
+<figure><img src="img/can-in-hand.jpg" alt="A hand holding a can of Athleton Berry Peachy" style="object-position: 52% 50%"><figcaption>Hold that thought.</figcaption></figure>
+<figure><img src="img/can-hold.jpg" alt="Close-up of Athleton Berry Peachy held in two hands"><figcaption>Grab one.</figcaption></figure>
+<figure><img src="img/cans-up.jpg" alt="Four people holding cans of Athleton Berry Peachy" style="object-position: 50% 50%"><figcaption>Four for four.</figcaption></figure>
 </div>
 <button type="button" class="rl-btn rl-prev off" aria-label="Previous photos" onclick="this.parentElement.querySelector('.rail').scrollBy({left:-1*Math.min(720,innerWidth*0.8),behavior:'smooth'})"><svg width="44" height="44" viewBox="5 3 14 18" fill="none" stroke="#00FFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rl-btn rl-next" aria-label="Next photos" onclick="this.parentElement.querySelector('.rail').scrollBy({left:1*Math.min(720,innerWidth*0.8),behavior:'smooth'})"><svg width="44" height="44" viewBox="5 3 14 18" fill="none" stroke="#00FFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
