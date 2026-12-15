@@ -231,6 +231,9 @@ form.js-form{grid-template-columns:1fr}
 .lead-b2{font-size:20px;font-weight:700;line-height:1.5;margin:0}
 @media (max-width:900px){.life-grid{grid-template-columns:1fr}}
 @media (max-width:760px){.fb{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-top:56vh}.fb h1{font-size:11.5vw}.fb .in{position:relative}.fb-in{padding-bottom:44px}.fb-img{object-position:50% 30%}}
+.pill-lab{display:inline-flex;align-items:center;gap:12px;background:var(--k);color:var(--c);padding:10px 20px 10px 16px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0 0 22px}.pill-lab:before{content:"";width:28px;height:2px;background:var(--y)}
+.fb-img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.fb:hover .fb-img{transform:scale(1.05)}@media (prefers-reduced-motion:reduce){.fb-img{transition:none}.fb:hover .fb-img{transform:none}}
+.story .bg img{object-position:50% 37%!important}
 </style>
 </head>
 <body>
@@ -253,7 +256,7 @@ form.js-form{grid-template-columns:1fr}
 <div class="fb-shade"></div>
 <div class="in">
 <div class="w fb-in">
-<p class="lab cy">Est. 2026. Woman owned.</p>
+<p class="pill-lab"><span>Est. 2026<span class="cy">.</span> Woman owned<span class="cy">.</span> Founder led<span class="cy">.</span></span></p>
 <h1 class="d">Recovery hydration for <span class="cy">everyday</span> active lives.</h1>
 <p class="scr">For the love of play.</p>
 <div class="ctas">
